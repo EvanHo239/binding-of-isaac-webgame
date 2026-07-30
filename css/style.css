@@ -124,6 +124,24 @@ body {
 .hint { font-size: 12.5px; color: #9b8a6b; letter-spacing: 1px; }
 .hint b { color: #e2cf9f; }
 
+.title-links { display: flex; align-items: center; gap: 10px; }
+.title-links a {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 12px; letter-spacing: 1px; text-decoration: none;
+  color: #9b8a6b;
+  background: rgba(14, 9, 5, 0.6);
+  border: 1px solid rgba(220, 200, 160, 0.22);
+  border-radius: 4px;
+  padding: 5px 12px;
+  transition: color .12s, border-color .12s, background .12s;
+}
+.title-links a:hover {
+  color: #f0dcae;
+  background: rgba(42, 28, 14, 0.8);
+  border-color: rgba(226, 207, 159, 0.5);
+}
+.title-links svg { width: 13px; height: 13px; flex: 0 0 auto; }
+
 /* ---------------- mobile touch controls ---------------- */
 #touch-ui { position: fixed; inset: 0; z-index: 20; pointer-events: none; }
 #touch-ui.hidden { display: none; }

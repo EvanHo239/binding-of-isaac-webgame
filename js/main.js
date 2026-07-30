@@ -46,7 +46,10 @@
     held.add(e.code);
     if (KEY_SHOOT[e.code]) pushArrow(KEY_SHOOT[e.code]);
 
-    if (e.code === 'Enter' || e.code === 'Space') {
+    // Enter also activates a focused link, so let the browser have it alone —
+    // otherwise the run would start behind the newly opened tab.
+    const onLink = document.activeElement && document.activeElement.closest('a');
+    if ((e.code === 'Enter' || e.code === 'Space') && !onLink) {
       if (game.state === STATE.TITLE) startRun();
       else if (game.state === STATE.DEAD || game.state === STATE.WIN) startRun();
     }
