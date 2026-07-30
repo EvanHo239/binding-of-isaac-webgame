@@ -19,14 +19,3 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-
----
-
-This project is an unofficial, non-commercial fan tribute to "The Binding of
-Isaac" by Edmund McMillen and Florian Himsl (and "Rebirth", published by
-Nicalis). It is not affiliated with, endorsed by, or sponsored by them.
-
-No original art, audio, or code assets from the original game are included in
-this repository. All graphics are drawn procedurally with the Canvas 2D API and
-all sound effects are synthesized at runtime with the WebAudio API. Item, enemy,
-and boss names are reused for reference only.

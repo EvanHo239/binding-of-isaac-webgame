@@ -433,3 +433,5 @@ python3 test/smoke.py && python3 test/playtest.py
 道具名、敌人名、Boss 名沿用原作以便对照，**但不含任何一份原作的美术、音频或代码资源**——
 本仓库里所有图形都是 Canvas 2D 现场画的，所有音效都是 WebAudio 现场合成的。
 如果你喜欢这套玩法，请去支持[原作](https://store.steampowered.com/app/250900/)。
+
+完整声明见 [DISCLAIMER.md](DISCLAIMER.md)。
