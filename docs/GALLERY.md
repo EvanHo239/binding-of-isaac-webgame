@@ -5,6 +5,7 @@
 `arc` / `bezierCurveTo` 叠出来的，血渍和骨骸是播种随机撒的。
 
 截图由 `test/gallery.py` 与 `test/visual.py` 自动摆拍生成，可复现。
+图看着不过瘾的话，直接去玩：**<https://yisa.codefather.cn>**
 
 - [一局游戏的全过程](#一局游戏的全过程)
 - [12 层章节巡礼](#12-层章节巡礼)
