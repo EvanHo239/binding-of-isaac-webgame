@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>THE BINDING — 地下室的束缚</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="stage">
+  <canvas id="game" width="900" height="540"></canvas>
+
+  <!-- ============ 开始界面 ============ -->
+  <div class="screen" id="screen-title">
+    <div class="title-block">
+      <h1 class="game-title">THE BINDING</h1>
+      <p class="game-sub">地 下 室 的 束 缚</p>
+    </div>
+    <div class="title-foot">
+      <button class="btn" id="btn-start">开 始 探 索</button>
+      <p class="hint">
+        <b>WASD</b> 移动 &nbsp;·&nbsp; <b>方向键</b> 射击 &nbsp;·&nbsp; <b>P</b> 暂停 &nbsp;·&nbsp; 手机端使用虚拟摇杆
+      </p>
+    </div>
+  </div>
+
+  <!-- ============ 死亡界面 ============ -->
+  <div class="screen hidden" id="screen-dead">
+    <h2 class="dead-title">YOU DIED</h2>
+    <p class="dead-sub" id="dead-sub">你在地下室深处倒下了</p>
+    <div class="stat-grid" id="dead-stats"></div>
+    <div class="item-recap" id="dead-items"></div>
+    <button class="btn" id="btn-retry">再 来 一 次</button>
+  </div>
+
+  <!-- ============ 通关界面 ============ -->
+  <div class="screen hidden" id="screen-win">
+    <h2 class="win-title">ESCAPED</h2>
+    <p class="dead-sub">你击穿了十二层地牢, 逃出了地下室</p>
+    <div class="stat-grid" id="win-stats"></div>
+    <div class="item-recap" id="win-items"></div>
+    <button class="btn" id="btn-again">再 来 一 局</button>
+  </div>
+
+  <!-- ============ 暂停 ============ -->
+  <div class="screen hidden pause" id="screen-pause">
+    <h2 class="pause-title">PAUSED</h2>
+    <p class="hint">按 <b>P</b> 继续</p>
+  </div>
+
+</div>
+
+<!-- ============ 移动端操控（固定在视口上，不随画布缩放） ============ -->
+<div id="touch-ui" class="hidden">
+  <div id="rotate-hint"><span class="ph"></span>横屏握持可获得更大的画面</div>
+  <div id="joystick"><div id="joy-knob"></div></div>
+  <div id="shoot-pad">
+    <button class="sbtn" id="sb-up"    data-dir="up">▲</button>
+    <button class="sbtn" id="sb-left"  data-dir="left">◀</button>
+    <button class="sbtn" id="sb-right" data-dir="right">▶</button>
+    <button class="sbtn" id="sb-down"  data-dir="down">▼</button>
+  </div>
+</div>
+
+<script src="js/util.js"></script>
+<script src="js/art.js"></script>
+<script src="js/dungeon.js"></script>
+<script src="js/items.js"></script>
+<script src="js/entities.js"></script>
+<script src="js/game.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
