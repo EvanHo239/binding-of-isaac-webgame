@@ -145,7 +145,7 @@ function createCourtUI(game, panel) {
         <details class="run-inventory"><summary>This run · ${game.player.items.length} upgrades · ${game.player.coins} travel coins</summary>
           <p>Run number (seed): ${game.seed}. This number determines the room layouts, supply choices and enemy formations. Replaying the same layout reuses it; starting a new run uses a new number. Upgrades are lost when you restart.</p>
           <p>Damage ${game.player.stats.damage.toFixed(1)} · Shots/second ${game.player.stats.fireRate.toFixed(1)} · Speed ${Math.round(game.player.stats.speed)}</p>
-          ${game.player.items.map((item) => `<p><strong>${escape(item.name)}</strong> — ${escape(item.desc)}<br>${escape(item.context)}</p>`).join("") || "<p>You have not collected an upgrade. Gold supply doors in Courts 1, 4 and 7 offer one free upgrade each. The green shop in Court 9 sells one for travel coins. Press E near the supply markers to choose.</p>"}
+          ${game.player.items.map((item) => `<p><strong>${escape(item.name)}</strong> — ${escape(item.desc)}<br>${escape(item.context)}</p>`).join("") || "<p>You have not collected an upgrade. Every court offers one upgrade choice. Look for a gold supply door beside the receiving hall. Court 9 instead has a green shop selling one upgrade for three travel coins. Press E near the supply markers to choose.</p>"}
           <p class="note">The objects refer to the story’s setting. Their combat powers are game inventions; they do not buy favorable judgment or alter a life record.</p>
         </details>
         <section class="court-overview" aria-label="Current court">

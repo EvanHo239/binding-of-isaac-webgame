@@ -61,11 +61,11 @@ For this presentation pass, edit arrival explanations and short lesson hints in 
 
 ### Seeded runs, items and pixel art
 
-- `js/courts-run.js`: attaches three supply rooms and one shop across the authored story templates. Do not restore a reward room on every court; the approved full-run limit is four. Preserve Court 3's lower inspection door.
+- `js/courts-run.js`: attaches one upgrade room per court: a free supply room beside the receiving hall in Courts 1–8 and 10, and the existing three-coin shop in Court 9. This replaces the earlier four-upgrade limit. Preserve Court 3's lower inspection door.
 - `js/courts-loot.js`: twelve item definitions, offer selection, costs, claim-once ownership, pickup rewards and pedestal drawing. Item `context` explains the object; the combat effect is an invention. Never award loot for a peaceful resolution.
 - `js/courts-animation.js`: LPC body/animal loading and frame selection. `courts-costumes.js` owns source-based costume profiles and the low-resolution frame cache. Motion must never alter collision or attack timers. `assets/lpc/CREDITS.md` records all licenses; keep attribution with asset replacements.
 - `js/courts-backdrop.js`: finite chamber image, closed wall openings, court palette and cache invalidation on late image loading. Do not randomize pixels each frame.
-- `test/run.test.cjs`: seeds, inventory, frame bounds and background cache. `test/journey.test.cjs`: real-door exploration of all four upgrade rooms with a carried build. Use these when changing the run loop.
+- `test/run.test.cjs`: seeds, inventory, frame bounds and background cache. `test/journey.test.cjs`: real-door exploration of all ten upgrade rooms with a carried build. Use these when changing the run loop.
 
 - `js/courts-geometry.js`: collision separation and pursuer steering. Court props set `collisionRadius`; keep their drawn base and body/projectile footprints consistent. `test/geometry.test.cjs` verifies clear center routes, nonblocking supplies, overlap recovery and obstacle navigation.
 - `room.speaker` in `courts-rooms.js`: the shared visual/interaction anchor. `CourtStory.nearSpeaker()` owns the 96-pixel speaking range, shared by dialogue and its prompt. Keep dialogue tables outside the central cross-route and update tests to approach the actual speaker.

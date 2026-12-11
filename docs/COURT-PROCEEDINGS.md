@@ -1,6 +1,6 @@
 # Court proceedings: the readings and the playable adaptation
 
-The current version restores the sequence and religious agency of the supplied **Zhao Tai** reading within the **Ten Kings** framework discussed by **Teiser**. This is still a composite: Zhao Tai does not fight through ten numbered courts. The invented visitor, court placement, room battles, four upgrades, and shortcuts are game adaptations. The later A-series paintings supply court-specific imagery rather than an authoritative jurisdiction for every court.
+The current version restores the sequence and religious agency of the supplied **Zhao Tai** reading within the **Ten Kings** framework discussed by **Teiser**. This is still a composite: Zhao Tai does not fight through ten numbered courts. The invented visitor, court placement, room battles, one upgrade choice per court, and shortcuts are game adaptations. The later A-series paintings supply court-specific imagery rather than an authoritative jurisdiction for every court.
 
 Each proceeding has a **Reading & adaptation** disclosure in its scene. The journal preserves that attribution with the transcript. Stage labels name the game's selected focus; they are not a universal doctrinal sequence.
 
@@ -40,11 +40,11 @@ The ending follows Zhao Tai's household commitment to Buddhist practice, streame
 - `js/courts-story.js`: scene source metadata, appointment/escort eligibility, final register and return. `js/courts-game.js` owns case-room gates and run reset.
 - `js/courts-ui.js`: readable scenes, source disclosures, retained journal citations and outcome text.
 
-All new scenery is non-solid. Combat balance, procedural variation and four upgrade opportunities remain unchanged. Witnessing assistance provides no coins, stats or enemy-defeat credit. The ordinary, transport, ritual-escort and borrowed-passage routes remain playable.
+All new scenery is non-solid. The proceeding system does not grant upgrades; the current run offers one upgrade choice per court. Witnessing assistance provides no coins, stats or enemy-defeat credit. The ordinary, transport, ritual-escort and borrowed-passage routes remain playable.
 
 ## Verification
 
-`npm test` includes continuous practice, short-route, full-route, assisted-route and four-upgrade exploration journeys. The navigator walks actual doors and every proceeding station through production movement and interaction logic.
+`npm test` includes continuous practice, short-route, full-route, assisted-route and ten-upgrade exploration journeys. The navigator walks actual doors and every proceeding station through production movement and interaction logic.
 
 `test/proceedings.test.cjs` verifies action gates, proximity, distinct rite/order/deliverance states, service before appointment before transport, pause, no combat rewards, source attribution retained in the journal, register requirements, route-specific recollection, reset and safe station placement. Browser checks inspect the new tableaux and reading disclosures. These tests establish game behavior; fidelity judgments come from the cited readings, not test counts.
 

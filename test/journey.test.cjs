@@ -229,9 +229,13 @@ function journey(mode, assisted, explore = false) {
     );
   }
   if (explore) {
-    assert.equal(g.player.items.length, 4);
+    assert.equal(g.player.items.length, g.route.length);
     assert.equal(g.stats.itemsPicked, g.player.items.length);
-    assert.equal(visitedSupplies.size, 4, JSON.stringify([...visitedSupplies]));
+    assert.equal(
+      visitedSupplies.size,
+      g.route.length,
+      JSON.stringify([...visitedSupplies]),
+    );
     assert.ok(g.player.stats.damage > 2.45);
   } else {
     assert.equal(g.player.stats.maxHp, 8);
@@ -253,5 +257,6 @@ for (const mode of ["slice", "showcase", "full"])
     test(`${mode} ${assisted ? "assisted" : "normal"} journey: real movement, combat, doors and carried health`, () =>
       journey(mode, assisted));
 
-test("full exploration journey: scarce supply choices, pickups and one shop through real doors", () =>
-  journey("full", false, true));
+for (const mode of ["full", "showcase"])
+  test(`${mode} exploration journey: one upgrade per court through real doors`, () =>
+    journey(mode, false, true));

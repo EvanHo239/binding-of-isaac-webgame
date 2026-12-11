@@ -47,9 +47,8 @@ function createCourtRunPlan(court, seed) {
     plan.rooms.push(room);
     return room;
   };
-  // Four opportunities in ten courts: three free choices and one optional purchase.
-  // Shorter itineraries inherit the same scarcity (Court 4 contains one supply room).
-  if ([1, 4, 7].includes(court.id))
+  // One upgrade choice per court; Court 9 retains its three-coin shop.
+  if (court.id !== 9)
     attach("treasure", "treasure", "Travel supplies", [plan.start]);
   if (court.id === 9) {
     const middle = plan.rooms.filter((room) =>

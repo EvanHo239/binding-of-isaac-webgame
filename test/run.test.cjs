@@ -46,7 +46,7 @@ test("seeded plans preserve cardinal connectivity and story anchors across 200 c
       assert.equal(visited.size, plan.rooms.length);
       assert.equal(
         plan.rooms.filter((r) => r.kind === "treasure").length,
-        [1, 4, 7].includes(definition.id) ? 1 : 0,
+        definition.id === 9 ? 0 : 1,
       );
       assert.equal(
         plan.rooms.filter((r) => r.kind === "shop").length,
@@ -56,7 +56,7 @@ test("seeded plans preserve cardinal connectivity and story anchors across 200 c
       assert.ok(plan.sceneRoom && plan.exitRoom);
       assert.ok(
         !Object.values(plan.exitRoom.doors).some((door) =>
-          ["shop", "challenge"].includes(door.to.kind),
+          ["treasure", "shop", "challenge"].includes(door.to.kind),
         ),
         "Supplies must be reachable before the ending",
       );
@@ -186,6 +186,8 @@ test("mixed encounter supplies do not depend on which enemy is defeated last", (
     finishScenes(g);
     court(g, 8);
     enter(g, "road");
+    // Fix both pickup rolls independently of optional room placement.
+    g.room.seed = 17;
     const last = g.enemies.find((enemy) => enemy.type === lastType);
     for (const enemy of g.enemies)
       if (enemy !== last) g.damageEnemy(enemy, enemy.hp);

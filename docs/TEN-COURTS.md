@@ -2,7 +2,11 @@
 
 **Current source-fidelity revision:** personal examination, waterworks service before inspection, suffering relatives, family rites and official release orders, the Buddha’s deliverance, and the corrected old-register ending supersede the earlier invented merchant-petition chain. See [current proceedings and sources](COURT-PROCEEDINGS.md). Earlier dated entries below remain development history.
 
-## Current art, collision and reward revision — December 10
+## Current upgrade availability — December 11
+
+Each court now offers one power-up choice. Courts 1–8 and 10 have a free supply room beside the receiving hall; Court 9 retains its three-coin shop. A full exploration run can collect ten upgrades, the short story route three, and the practice route one. This supersedes the earlier four-upgrade limit. Each room still lets the player take only one of its two offers, and upgrades reset on restart. See [the quick-fix guide](QUICK-FIXES.md) for ownership and checks.
+
+## Art, collision and reward revision — December 10 (historical snapshot)
 
 Playable figures now combine eight-frame LPC limb movement with cached custom pixel clothing and heads in `courts-costumes.js`. The source mapping includes the blue-robed beadle and warrant (Court 1), bare-chested Wuchang and scarf (Court 2), red/green executioner (Court 3), ochre-capped steelyard operator (Court 4), tiger-wrap pole bearer (Court 5), headbanded hammer operator (Court 6), bird-headed armored attendant (Court 7), pestle operator (Court 8), fan-bearing pillar attendant (Court 9) and banner director (Court 10). Magistrates have court robes, beards and headgear; Ox Head and Horse Face have full animal heads and lamellar armor. These are stylized interpretations, not exact historical reconstructions. Painted portraits remain in reading panels. Sources and interpretation limits are in [INDIE-DESIGN-RESEARCH.md](INDIE-DESIGN-RESEARCH.md).
 
