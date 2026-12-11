@@ -129,29 +129,21 @@ const CourtProceedingsArt = {
       if (object === "memorial") this.paper(c, -17, -61, 34, 28, complete);
     } else if (object === "animal") {
       this.paper(c, -28, -68, 56, 68, complete);
-      // Horned ox profile above the separate written account.
-      CourtArt.circle(c, 0, -48, 10, "#65766b");
+      // The killing-oxen caption labels a mortar and pestle, not the cattle pit.
+      c.fillStyle = "#65766b";
+      c.fillRect(-18, -34, 36, 24);
+      c.fillStyle = gold;
+      c.fillRect(-22, -37, 44, 5);
       CourtArt.line(
         c,
         [
-          [-7, -52],
-          [-17, -61],
-          [-19, -69],
+          [12, -67],
+          [-4, -29],
         ],
-        gold,
-        3,
+        "#ac8155",
+        7,
       );
-      CourtArt.line(
-        c,
-        [
-          [7, -52],
-          [17, -61],
-          [19, -69],
-        ],
-        gold,
-        3,
-      );
-      CourtArt.text(c, "OXEN", 0, 14, 9, pale, "center");
+      CourtArt.text(c, "MORTAR & PESTLE", 0, 14, 9, pale, "center");
     }
   },
   draw(c, g) {

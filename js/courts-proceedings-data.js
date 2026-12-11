@@ -33,7 +33,7 @@ const COURT_PROCEEDINGS = {
     aftermath:
       "The clerk has recorded your testimony: you did neither good nor evil. This hearing is complete. Continue through the guarded passage; officials farther ahead will check why your life was interrupted.",
     combat: "The captain enforces detention while the records are checked.",
-    source: "Zhao Tai, printed p. 133; A-series Court 1 mirror.",
+    source: "Zhao Tai, printed pp. 133–134; A-series Court 1 mirror.",
     adaptation:
       "The dialogue, playable action and placement within this ten-court route are adaptations.",
   },
@@ -144,7 +144,7 @@ const COURT_PROCEEDINGS = {
     result:
       "The false measure and the customer’s loss are recorded. The doors are open.",
     aftermath:
-      "The clerk has recorded the false measure and the food it cost the customer’s household. The merchant remains under judgment. The onward route leads through the Scales Warden’s passage to the court’s departure room. Walk through its south ONWARD door to reach the next court.",
+      "The clerk has recorded the false measure and the food it cost the customer’s household. The merchant remains under judgment. The onward route leads through the Scales Warden’s passage to the court’s departure room. Walk through its south ONWARD door to leave this court.",
     combat:
       "The Warden’s falling weights adapt the merchant’s punishment into combat. Defeating him opens your route.",
     source: "Brashier A-series, Court 4: false measures and scales.",
@@ -275,12 +275,12 @@ const COURT_PROCEEDINGS = {
       y: 225,
     },
     purpose:
-      "Read the oxen caption, then the transformation register below and to the right. Speak to the official at the desk separately if you want to borrow help for the hungry-spirit road.",
+      "Read the mortar-and-pestle caption, then the transformation register below and to the right. Speak to the official at the desk separately if you want to borrow help for the hungry-spirit road.",
     steps: [
       {
-        action: "Read the oxen caption",
-        title: "The harmed creature matters",
-        text: "The oxen caption names the offense as killing oxen. The nearby dog scene concerns people who killed dogs. Here, the animals turn against those who harmed them. Now move to the register below and to the right to examine a different consequence: people taking animal forms after death.",
+        action: "Read the punishment caption",
+        title: "Different punishments, different offenses",
+        text: "The mortar-and-pestle caption identifies killing oxen as the offense. Dogs attack their former killers in a separate scene. The cattle pit has its own captions: covertly harming others and plotting harm while shifting blame. These images do not all punish the same deed.\n\nNow move to the register below and to the right to examine another consequence: people taking animal forms after death.",
       },
       {
         place: {
@@ -294,13 +294,13 @@ const COURT_PROCEEDINGS = {
       },
     ],
     result:
-      "The animal caption and transformation record are read. You can continue.",
+      "The punishment caption and transformation record are read. You can continue.",
     aftermath:
-      "You have read about animals punishing those who killed them and about people taking new forms after judgment. These are separate consequences in the sources. Continue through the court, or ask the official at the desk about borrowing help for the hungry-spirit road.",
+      "You have compared the painting’s different punishment captions and read about people taking new forms after judgment. Punishment within a court and rebirth are separate consequences in these sources. Continue through the court, or ask the official at the desk about borrowing help for the hungry-spirit road.",
     combat:
-      "Animals turn against those who harmed them. Repelling animals grants no loot.",
+      "Dogs and cattle become obstacles in the game’s combat passages. Animal patrols grant no loot.",
     source:
-      "A-series Court 8 animal inscriptions; Zhao Tai, printed pp. 135–136: transformations.",
+      "Brashier A-series Court 8: A08d (dogs), A08e (mortar and pestle), A08g (cattle pit); Zhao Tai, printed pp. 135–136: transformations.",
     adaptation:
       "The transformation register is an illustrative exhibit placed in Court 8 by the game. Zhao Tai describes a separate city, not this numbered court. Dialogue and combat are adaptations.",
   },

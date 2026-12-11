@@ -257,7 +257,7 @@ class CourtStory {
         [
           "The onward escort",
           "The attendant offers an escort to the next court. When you are ready to leave, walk through the ONWARD door in this room’s south wall. You can use this door even if you have not defeated the Hammer Warden. You can explore the remaining rooms before leaving.",
-          "Nearby, participants gather around a ritual cylinder in a ceremony for heavenly rebirth: beginning a new life in heaven. You are here to arrange onward travel. The escort takes you to the next court, where your search for the lifespan register continues.",
+          "The nearby display illustrates a ceremony performed in the living world. Descendants and religious specialists work around a ritual cylinder; paper figures represent ancestors rising toward rebirth in heaven. The ceremony’s name, qianzang, refers to this ritual of drawing ancestors out of hell. Your escort to the next court is a separate travel arrangement.",
         ],
         () => {
           g.assistance.ritual = true;
@@ -272,11 +272,22 @@ class CourtStory {
         },
       );
     else if (r.kind === "records")
-      this.showScene([
-        "An altered record in Journey to the West",
-        "This document retells an episode from the novel Journey to the West. Emperor Taizong visits the underworld. Judge Cui, an official there, changes the written number in his life record from thirteen years to thirty-three by adding two brushstrokes.",
-        "Your own case works differently. The officials will read the years already recorded for you; they will not add more. This optional comparison shows another story’s way of explaining a return to life. Reading it does not change your lifespan.",
-      ]);
+      this.showScene(
+        [
+          "An altered record in Journey to the West",
+          "In Journey to the West, Emperor Taizong visits the underworld. Judge Cui Jue finds that his death is recorded for the thirteenth year of his reign. Cui adds two strokes to the numeral, changing that date to the thirty-third year. The judges then allow Taizong twenty more years of life.",
+          "Your own case follows Zhao Tai’s story instead. The officials read the thirty years already remaining in his record; they do not add years. This comparison does not change your lifespan or your ending.",
+        ],
+        () => {},
+        true,
+        null,
+        {
+          source:
+            "Journey to the West, chapter 11: Cui Jue alters Taizong’s recorded death date. Zhao Tai, printed p. 137: thirty years already remain.",
+          adaptation:
+            "The comparison is an optional document placed in Court 8. The two accounts explain a return to life differently. The journal’s source notes link to the Chinese text of Journey to the West.",
+        },
+      );
     else if (n === 8 && r.id === "arrival") {
       const road = g.plan.rooms.find((q) => q.id === "road");
       if (road.resolution === "unresolved" && g.loanStatus === "none")
@@ -296,9 +307,9 @@ class CourtStory {
           ],
           {
             source:
-              "Journey to the West, underworld journey of Emperor Taizong; see the journal’s source notes.",
+              "Journey to the West, chapter 11: Judge Cui guarantees a loan from Xiang Liang’s underworld deposit so Taizong can pass the hungry ghosts. Chapters 11–12 describe his promised religious support; see the journal’s source notes.",
             adaptation:
-              "The loan, peaceful road and ending obligation adapt a separate literary episode. They are not part of Zhao Tai’s journey. Repayment is narrated in the ending, not charged to the player’s inventory.",
+              "The game replaces the novel’s named lender and guarantor with a court official and a simplified travel obligation. This is not part of Zhao Tai’s journey. Repayment is narrated in the ending, not charged to the player’s inventory.",
           },
         );
       else

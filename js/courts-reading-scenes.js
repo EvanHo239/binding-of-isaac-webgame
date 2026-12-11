@@ -374,7 +374,7 @@ const CourtReadingScenes = {
   cylinder(c, g) {
     CourtArt.text(
       c,
-      "A-SERIES PAINTING · A SEPARATE CEREMONY",
+      "LIVING-WORLD RITUAL · A-SERIES PAINTING",
       650,
       87,
       9,
@@ -392,6 +392,7 @@ const CourtReadingScenes = {
         0.85,
       );
     this.incense(c, 575, 231, true, g.renderer.motionTime);
+    CourtArt.text(c, "LIVING DESCENDANTS", 575, 254, 8, "#d3c199", "center");
     c.strokeStyle = "#b7ae77";
     c.lineWidth = 3;
     c.strokeRect(665, 143, 42, 73);
@@ -406,7 +407,7 @@ const CourtReadingScenes = {
     );
     CourtArt.text(
       c,
-      "CYLINDER · HEAVENLY REBIRTH",
+      "PAPER FIGURE · HEAVENLY REBIRTH",
       680,
       270,
       10,

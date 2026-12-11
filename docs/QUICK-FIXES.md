@@ -113,3 +113,5 @@ For courts whose encounter is beyond the receiving hall, `introduceCourt()` name
 ### Walking to the next court
 
 `CourtStory.canExitHere()` owns departure requirements. `CourtGame.getDoor("down")` exposes an ONWARD doorway in the departure room’s unused south wall when those requirements are met. It is separate from the room graph: walking through it calls `CourtStory.depart()` via the shared wall collision and door traversal code. E is only for interactions. Court 6’s authorized escort uses the same doorway; Court 10 still ends with the original lifespan register. `CourtBackdrop` invalidates its cached wall when the doorway opens. The continuous journey tests leave each court through actual movement.
+
+For factual edits, use [the information audit](INFORMATION-AUDIT.md) and check the exact image caption, not just the court’s general theme. Court 8’s killing-oxen caption labels the mortar and pestle; the cattle pit is a different scene. The cylinder illustrates living descendants helping the dead. Taizong’s altered reign-year record is a separate story from Zhao Tai’s unchanged register.
