@@ -8,7 +8,7 @@ const COURT_GUIDES = {
     inspiration:
       "The Arrest Captain blocks the passage with a warrant, the written order for an arrest. His blue robe, ochre cap and warrant identify him as an officer carrying out orders. His appearance comes from an attendant in the first court painting.\n\nQin Guang sits at the judge’s desk, while clerks handle the evidence. You fight the Captain to get through the guarded passage. The hearing remains in the judge’s hands.",
     tactic:
-      "Move with WASD and hold an arrow key to fire in that direction. You can move and fire at the same time.\n\nThe Captain alternates a sweeping strike with a rush along a marked lane. A yellow outline shows where damage will occur. Move completely outside it before the strike, then fire during the pause between attacks. After clearing the court and hearing its case, walk to the marked exit and press E.",
+      "Move with WASD and hold an arrow key to fire in that direction. You can move and fire at the same time.\n\nThe Captain alternates a sweeping strike with a rush along a marked lane. A yellow outline shows where damage will occur. Move completely outside it before the strike, then fire during the pause between attacks. After clearing the court and hearing its case, walk through the ONWARD door in the departure room’s south wall.",
     hint: "Move outside the warning, then fire between attacks.",
   },
   2: {
@@ -53,7 +53,7 @@ const COURT_GUIDES = {
     inspiration:
       "The Treadle-Hammer Warden operates a lever that lifts and drops a heavy hammer. The machine resembles a tool for pounding grain; the court painting shows it being used for punishment. Its falling blow becomes the danger you must dodge.\n\nIn the side hall, participants gather around a ritual cylinder for a ceremony associated with heavenly rebirth—a new life in heaven. The attendant there can arrange an escort for you to the next court. That travel arrangement is separate from the participants’ ceremony.",
     tactic:
-      "The hammer marks a long rectangle before it falls. Step completely outside the outline, wait for the blow, then fire. Each warning stays where it first appeared.\n\nIn the safe hall, read the temple display, hear the messengers’ orders and approach the Buddha. Afterward, you can visit the side-hall attendant. Accepting an escort opens that room’s floor exit, letting you continue to the next court without fighting the boss. You can explore before using the exit.",
+      "The hammer marks a long rectangle before it falls. Step completely outside the outline, wait for the blow, then fire. Each warning stays where it first appeared.\n\nIn the safe hall, read the temple display, hear the messengers’ orders and approach the Buddha. Afterward, you can visit the side-hall attendant. Accepting an escort opens the ONWARD door in that room’s south wall, letting you continue to the next court without fighting the boss. You can explore before using the exit.",
     hint: "Dodge the hammer rectangle, or use the authorized escort.",
   },
   7: {

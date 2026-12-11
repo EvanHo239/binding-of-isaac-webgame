@@ -73,8 +73,7 @@ class CourtProceedings {
     const g = this.game;
     if (this.available && !this.complete()) return `E · ${this.step.action}`;
     if (!this.complete()) return `Reach ${g.plan.sceneRoom.title}`;
-    if (g.story.canExitHere())
-      return "Use the marked exit · carry the account onward";
+    if (g.story.canExitHere()) return "Walk through the south ONWARD door";
     if (g.court.id === 10)
       return "Reach the original register beyond the final warden";
     return `Account recorded · ${g.room.resolution === "unresolved" ? "clear the passage" : "continue through the court"}`;

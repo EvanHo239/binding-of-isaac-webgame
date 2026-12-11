@@ -239,18 +239,15 @@ class CourtRenderer {
       "#85998c",
     );
     const prompt =
-      ["treasure", "shop"].includes(g.room.kind) &&
-      g.room.resolution !== "unresolved"
-        ? "E near the offerings · choose supplies"
-        : g.proceedings.available && !g.proceedings.complete()
-          ? g.proceedings.objective()
-          : g.story.canExitHere()
-            ? "Walk to the marked exit · E to continue"
-            : g.room.resolution === "unresolved"
-              ? g.room.kind === "lesson"
-                ? COURT_GUIDES[g.court.id].hint
-                : "Defeat the enemies to open the doors."
-              : g.proceedings.objective();
+      g.proceedings.available && !g.proceedings.complete()
+        ? g.proceedings.objective()
+        : g.story.canExitHere()
+          ? "Walk through the south ONWARD door"
+          : g.room.resolution === "unresolved"
+            ? g.room.kind === "lesson"
+              ? COURT_GUIDES[g.court.id].hint
+              : "Defeat the enemies to open the doors."
+            : g.proceedings.objective();
     CourtArt.text(c, prompt, 880, 519, 11, "#c6ba91", "right");
     CourtArt.text(
       c,
@@ -292,8 +289,6 @@ class CourtRenderer {
               : r.visited
                 ? "#5e776c"
                 : "#2b4039";
-      if (r.visited && ["treasure", "shop"].includes(r.kind) && r !== g.room)
-        c.fillStyle = "#d0a863";
       c.fillRect(x, y, cell - 2, cell - 3);
       if (r.kind === "boss")
         CourtArt.text(c, "·", x + 4, y + 5, 10, "#e3b475", "center");

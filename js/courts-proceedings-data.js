@@ -144,7 +144,7 @@ const COURT_PROCEEDINGS = {
     result:
       "The false measure and the customer’s loss are recorded. The doors are open.",
     aftermath:
-      "The clerk has recorded the false measure and the food it cost the customer’s household. The merchant remains under judgment. The onward route leads through the Scales Warden’s passage to the court’s marked floor exit.",
+      "The clerk has recorded the false measure and the food it cost the customer’s household. The merchant remains under judgment. The onward route leads through the Scales Warden’s passage to the court’s departure room. Walk through its south ONWARD door to reach the next court.",
     combat:
       "The Warden’s falling weights adapt the merchant’s punishment into combat. Defeating him opens your route.",
     source: "Brashier A-series, Court 4: false measures and scales.",

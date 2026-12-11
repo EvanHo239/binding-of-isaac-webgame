@@ -106,10 +106,14 @@ class Game {
   }
 
   /* ------------------------------------------------------------ transitions */
+  getDoor(dir) {
+    return this.room.doors[dir];
+  }
+
   tryDoor() {
     const p = this.player;
     for (const d of DIRS) {
-      const door = this.room.doors[d];
+      const door = this.getDoor(d);
       if (!door || !door.open) continue;
       const dp = doorPos(d);
       if (d === 'up' && p.y - p.r < IN_Y0 - 4 && Math.abs(p.x - dp.x) < 44) return this.goThrough(d);
@@ -461,10 +465,10 @@ class Game {
     const p = this.player;
     // Walls, but allow poking into an open doorway so the door can trigger.
     const inDoorLane = {
-      up: this.room.doors.up && this.room.doors.up.open && Math.abs(p.x - VIEW_W / 2) < 44,
-      down: this.room.doors.down && this.room.doors.down.open && Math.abs(p.x - VIEW_W / 2) < 44,
-      left: this.room.doors.left && this.room.doors.left.open && Math.abs(p.y - VIEW_H / 2) < 44,
-      right: this.room.doors.right && this.room.doors.right.open && Math.abs(p.y - VIEW_H / 2) < 44,
+      up: this.getDoor('up')?.open && Math.abs(p.x - VIEW_W / 2) < 44,
+      down: this.getDoor('down')?.open && Math.abs(p.x - VIEW_W / 2) < 44,
+      left: this.getDoor('left')?.open && Math.abs(p.y - VIEW_H / 2) < 44,
+      right: this.getDoor('right')?.open && Math.abs(p.y - VIEW_H / 2) < 44,
     };
     if (!inDoorLane.left) p.x = Math.max(p.x, IN_X0 + p.r);
     if (!inDoorLane.right) p.x = Math.min(p.x, IN_X1 - p.r);

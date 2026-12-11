@@ -169,7 +169,9 @@ const CourtArt = {
         2,
       );
     }
-    for (const [dir, door] of Object.entries(r.doors)) {
+    for (const dir of DIRS) {
+      const door = g.getDoor(dir);
+      if (!door) continue;
       const pos = {
         up: [450, 60],
         down: [450, 480],
@@ -179,19 +181,16 @@ const CourtArt = {
       c.save();
       c.translate(...pos);
       if (dir === "left" || dir === "right") c.rotate(Math.PI / 2);
+      if (door.onward) c.rotate(Math.PI);
       c.fillStyle = door.open ? "#b6b98a12" : "#29342f";
       c.fillRect(-42, -16, 84, 32);
-      const special = {
-        treasure: ["◆", "#efd087"],
-        shop: ["$", "#a7d39c"],
-      }[door.to.kind];
       this.line(
         c,
         [
           [-43, -17],
           [43, -17],
         ],
-        door.open ? special?.[1] || "#baac75" : "#796e53",
+        door.open ? "#baac75" : "#796e53",
         3,
       );
       if (!door.open)
@@ -205,10 +204,7 @@ const CourtArt = {
             "#85724f",
             3,
           );
-      else if (special) {
-        if (dir === "left" || dir === "right") c.rotate(-Math.PI / 2);
-        this.text(c, special[0], 0, 6, 17, special[1], "center");
-      } else
+      else
         this.line(
           c,
           [
@@ -231,22 +227,9 @@ const CourtArt = {
     }
     if (r.interactive || r.resolution === "peaceful") CourtTableaux.draw(c, g);
     CourtProceedingsArt.draw(c, g);
-    if (g.story.canExitHere()) {
-      c.fillStyle = "#a8cdb51a";
-      c.fillRect(406, 391, 88, 55);
-      c.strokeStyle = "#9fc0a6";
-      c.lineWidth = 1;
-      c.strokeRect(411, 396, 78, 45);
-      this.text(c, "ONWARD", 450, 419, 10, "#cbd7b8", "center");
-      this.line(
-        c,
-        [
-          [443, 429],
-          [450, 435],
-          [457, 429],
-        ],
-        "#cbd7b8",
-      );
+    if (g.getDoor("down")?.onward) {
+      // Label the wall opening, leaving the walkable approach unobstructed.
+      this.text(c, "ONWARD", 450, 451, 11, "#cbd7b8", "center");
     }
   },
   motif(c, m, x, y, color, t) {

@@ -4,7 +4,6 @@ const CourtTableaux = {
   draw(c, g) {
     const r = g.room,
       n = g.court.id;
-    if (["treasure", "shop"].includes(r.kind)) return;
     if (r.id === "road" && r.resolution === "peaceful") {
       for (const x of [330, 450, 570]) {
         CourtActors.draw(c, x, 215, "soul", "#a8baa1", g.renderer.motionTime);

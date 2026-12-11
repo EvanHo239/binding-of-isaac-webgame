@@ -27,12 +27,18 @@ const CourtBackdrop = {
   },
   draw(c, g) {
     const room = g.room;
-    if (!room.backdrop || room.backdropRevision !== this.revision) {
+    const onwardOpen = !!g.getDoor("down")?.onward;
+    if (
+      !room.backdrop ||
+      room.backdropRevision !== this.revision ||
+      room.backdropOnwardOpen !== onwardOpen
+    ) {
       room.backdrop = document.createElement("canvas");
       room.backdrop.width = 900;
       room.backdrop.height = 540;
       this.paint(room.backdrop.getContext("2d"), g);
       room.backdropRevision = this.revision;
+      room.backdropOnwardOpen = onwardOpen;
     }
     c.drawImage(room.backdrop, 0, 0);
   },
@@ -59,7 +65,7 @@ const CourtBackdrop = {
           dh,
         );
       if (!room.doors.up) stamp(190, 0, 120, 64, 390, 0, 120, 64);
-      if (!room.doors.down) stamp(190, 478, 120, 62, 390, 478, 120, 62);
+      if (!g.getDoor("down")) stamp(190, 478, 120, 62, 390, 478, 120, 62);
       if (!room.doors.left) stamp(0, 112, 62, 100, 0, 220, 62, 100);
       if (!room.doors.right) stamp(838, 112, 62, 100, 838, 220, 62, 100);
     }

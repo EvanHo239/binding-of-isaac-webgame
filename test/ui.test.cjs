@@ -221,6 +221,9 @@ test("browser bootstrap preserves panel navigation keys and suppresses gameplay 
   assert.equal(key("Space"), false);
   click("skip");
   click("skip");
+  assert.match(panel.innerHTML, /Choose a power-up/);
+  assert.match(panel.innerHTML, /Continue without an upgrade/);
+  click("choice-2");
   click("skip");
   assert.equal(context.window.tenCourts.snapshot().state, "playing");
   assert.equal(key("ArrowDown"), true);

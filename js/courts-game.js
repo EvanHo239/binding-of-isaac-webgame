@@ -60,11 +60,11 @@ class CourtGame extends Game {
       "The ten courts are stages of judgment between death and rebirth—the beginning of another life. Officials examine how people lived. Wrongdoing can bring punishment, while Buddhist practice and help from the living can bring relief. Families can support the dead through religious ceremonies.\n\nEach court has a magistrate, a judge who hears cases. Clerks keep evidence and orders; guards enforce them. You fire spirit shots to get past hostile guards. Fighting opens passages, but the judges decide the cases.\n\nYour journey draws on the story of Zhao Tai, a traveler who visits the underworld and returns to life. Like him, you are seeking a return to your own body. The game brings his experiences together with scenes from paintings of the ten courts.",
       COURT_MEMORIAL_CALENDAR,
       mode === "full"
-        ? "Visit all ten courts. Move with WASD and hold an arrow key to fire; you can move and shoot at the same time. Approach a marked person or object and press E. Walk through open doorways to change rooms. Complete the court’s tasks and reach its marked floor exit, then press E to leave for the next court.\n\nEvery court offers one power-up choice. Gold supply doors beside the receiving hall offer a free upgrade; Court 9 instead has a green shop charging three travel coins. Choose one of the two items offered. A full journey has ten upgrade opportunities. Upgrades last until the run ends; cleared passages may also provide health and coins. Press J for the map, inventory and story journal."
+        ? "Visit all ten courts. Move with WASD and hold an arrow key to fire; you can move and shoot at the same time. Approach a marked person or object and press E. Walk through open doorways to change rooms. Complete the court’s tasks and clear its guarded passage. The ONWARD door opens in the south wall of the departure room; walk through it to reach the next court.\n\nAfter each court’s introduction, choose one of two free power-ups before exploring. A full journey offers ten upgrades, one per court. Upgrades last until the run ends; cleared passages may also provide health and coins. Press J for the map, inventory and story journal."
         : (mode === "slice"
             ? "This practice route visits Court 4 only and ends after the Scales Warden. It teaches the controls and the grain merchant’s case."
             : "This shorter story visits Courts 4, 6 and 10: the grain merchant’s case, help for imprisoned souls, and the record that decides whether you can return home.") +
-          "\n\nMove with WASD and hold an arrow key to fire. Approach a marked person or object and press E to interact. Walk through open doorways to change rooms. Follow the task prompts to complete each case, then use E at the marked floor exit to leave the court. Each court on this route has a gold supply door beside the receiving hall. Choose one free upgrade there. Press J for your inventory, map and journal.",
+          "\n\nMove with WASD and hold an arrow key to fire. Approach a marked person or object and press E to interact. Walk through open doorways to change rooms. Follow the task prompts to complete each case and clear the guarded passage. Walk through the ONWARD door in the departure room’s south wall to leave the court. After each court’s introduction, choose one of two free power-ups before exploring. Press J for your inventory, map and journal.",
     ];
     const pending = this.pendingScene;
     this.pendingScene = null;
@@ -105,7 +105,6 @@ class CourtGame extends Game {
   enterRoom(room) {
     this.renderer.departingActors = [];
     this.room = room;
-    if (["treasure", "shop"].includes(room.kind)) this.loot.offers(room);
     room.visited = true;
     this.stats.rooms++;
     this.combat.clearEncounter();
@@ -165,8 +164,21 @@ class CourtGame extends Game {
     else if (this.state === STATE.TITLE) this.returnToTitle();
     else this.overlay("pause");
   }
+  getDoor(dir) {
+    const door = super.getDoor(dir);
+    // Court departures use the free south wall without adding a room to the map.
+    if (!door && dir === "down" && this.story.canExitHere())
+      return { open: true, onward: true };
+    return door;
+  }
   goThrough(dir) {
-    const door = this.room.doors[dir];
+    const door = this.getDoor(dir);
+    if (door?.onward) {
+      if (this.state !== STATE.PLAY || this.overlayStack.length) return false;
+      const departed = this.story.depart();
+      if (departed) Sfx.door();
+      return departed;
+    }
     if (!door?.open || this.player.dead) return false;
     // Slide the complete outgoing room and incoming room together, without ghosted floors.
     this.snapCtx.clearRect(0, 0, 900, 540);

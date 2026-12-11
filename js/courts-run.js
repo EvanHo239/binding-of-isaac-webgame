@@ -1,6 +1,6 @@
 "use strict";
 
-// Preserve required story routes; seed the optional exploration and room encounters.
+// Preserve story routes; seed room orientation, encounters and arrival upgrades.
 function createCourtRunPlan(court, seed) {
   const plan = makeCourtPlan(court);
   const rng = makeRng((seed + court.id * 7919) >>> 0);
@@ -13,48 +13,6 @@ function createCourtRunPlan(court, seed) {
       if (left) room.doors.right = left;
       if (right) room.doors.left = right;
     }
-  }
-  const attach = (id, kind, title, candidates) => {
-    const spaces = [];
-    for (const parent of candidates)
-      for (const direction of DIRS) {
-        const x = parent.gx + DIR_VEC[direction].x;
-        const y = parent.gy + DIR_VEC[direction].y;
-        if (
-          !parent.doors[direction] &&
-          !plan.rooms.some((room) => room.gx === x && room.gy === y)
-        )
-          spaces.push({ parent, direction, x, y });
-      }
-    const slot = pick(spaces);
-    const room = {
-      id,
-      kind,
-      title,
-      gx: slot.x,
-      gy: slot.y,
-      doors: {},
-      props: [],
-      visited: false,
-      interactive: true,
-      resolution: "noncombat",
-    };
-    slot.parent.doors[slot.direction] = { to: room, requirement: null };
-    room.doors[DIR_OPP[slot.direction]] = {
-      to: slot.parent,
-      requirement: null,
-    };
-    plan.rooms.push(room);
-    return room;
-  };
-  // One upgrade choice per court; Court 9 retains its three-coin shop.
-  if (court.id !== 9)
-    attach("treasure", "treasure", "Travel supplies", [plan.start]);
-  if (court.id === 9) {
-    const middle = plan.rooms.filter((room) =>
-      ["lesson", "fight"].includes(room.kind),
-    );
-    attach("shop", "shop", "Supply keeper", middle);
   }
   const formations = [
     [

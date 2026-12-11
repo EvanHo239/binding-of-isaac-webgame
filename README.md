@@ -30,26 +30,28 @@ The title offers three modes:
 | ---------- | --------------------------------------------------------------------- |
 | WASD       | Move independently of firing                                          |
 | Arrow keys | Fire; the most recently held direction wins                           |
-| E          | Advance dialogue, speak, choose a supply, or use a marked floor exit |
+| E          | Advance dialogue or interact with a marked person or object |
 | 1 / 2 / 3  | Select a dialogue or supply choice                             |
 | J          | Inventory, seed, court map, transcripts and sources                           |
 | P / Escape | P toggles pause; Escape closes the top panel or pauses                |
 | M          | Toggle procedural sound                                               |
 
+Walk through the south ONWARD doorway when it opens to leave a completed court. No interaction key is needed.
+
 Menus also support mouse clicks and Tab/Enter. Keyboard and landscape screens are the supported play setup; touch controls are not implemented in this adaptation.
 
 ## Implemented
 
-- Ten courts with authored story routes, seeded formations and one optional upgrade room in every court.
+- Ten courts with authored story routes, seeded formations and one automatic upgrade choice at the start of every court.
 - Independent movement and firing, telegraphed attacks, two-phase encounters, capture/retry and a safe final disposition.
 - Court 3 inspection passage, Court 6 ritual transfer, Court 8 borrowed passage and the separate ledger comparison.
 - Distinct scene, combat, peaceful-resolution and departure state; once-only recovery between courts.
 - Three illustrated arrival pages per court explain the setting, characters and boss, and how to play in plain language. Back/Next controls and a separate reading area keep navigation visible. Independent case scenes remain required.
 - Four-direction LPC limb animation with source-specific pixel costumes, heads and implements, a continuous illustrated stone chamber, precise warnings and four baseline spirit shots per second. Painted illustrations remain in reading panels.
 - A journal with current-court themes, source context, compass directions, passage requirements and a collapsible ten-court map. It separates depicted source roles from invented dialogue and combat. Named magistrates and religious participants remain noncombatants.
-- Twelve authored upgrades with spread, homing, piercing, wall bounce, returning shots and stat tradeoffs. Ten upgrade opportunities per full journey: one free supply room beside each receiving hall, except Court 9, which retains its three-coin shop. Choose one of two offers at each. Health and coins remain occasional nonblocking pickups. Builds last for the run. Restart offers a fresh seed or the same seed. No extra lives or debug floor jumps.
+- Twelve authored upgrades with spread, homing, piercing, wall bounce, returning shots and stat tradeoffs. Ten upgrade opportunities per full journey: one free choice after each court’s introduction, including Court 9. Choose one of two offers or continue without an upgrade. Health and coins remain occasional nonblocking pickups. Builds last for the run. Restart offers a fresh seed or the same seed. No extra lives or debug floor jumps.
 
-This is the first complete playable implementation, not a claim of final balance. Story order stays authored; run seeds vary horizontal orientation, optional branch locations, formations, item offers and drops. This is bounded procedural variation, not arbitrary room generation. Full-run duration, difficulty for new players and educational effectiveness still need human playtesting.
+This is the first complete playable implementation, not a claim of final balance. Story order stays authored; run seeds vary horizontal orientation, formations, item offers and drops. This is bounded procedural variation, not arbitrary room generation. Full-run duration, difficulty for new players and educational effectiveness still need human playtesting.
 
 ## Verification
 
@@ -60,7 +62,7 @@ npm test
 npm run probe
 ```
 
-Run the test suite with `npm test`. The suite includes seven continuous journeys with real movement, projectile combat, doors and carried health, including a full exploration run through all nine supply rooms and the shop, plus focused checks for clear travel routes, pickup movement, safe spawns, obstacle steering, consistent collision footprints, seeded layouts, sprite bounds, peaceful passage, scene anchors, endings, overlays, restart/title cleanup, UI escaping, tuning and simultaneous lethal damage. Canvas/audio are mocked in those tests. The separate combat probe drives baseline movement and firing against each boss and reports results; its knowledge of warning geometry makes it an engineering diagnostic, not a human playtest.
+Run the test suite with `npm test`. The suite includes seven continuous journeys with real movement, projectile combat, doors and carried health, including a full run selecting upgrades in all ten receiving halls, plus focused checks for clear travel routes, pickup movement, safe spawns, obstacle steering, consistent collision footprints, seeded layouts, sprite bounds, peaceful passage, scene anchors, endings, overlays, restart/title cleanup, UI escaping, tuning and simultaneous lethal damage. Canvas/audio are mocked in those tests. The separate combat probe drives baseline movement and firing against each boss and reports results; its knowledge of warning geometry makes it an engineering diagnostic, not a human playtest.
 
 The [court-by-court design research](docs/INDIE-DESIGN-RESEARCH.md) records all eleven research assignments, source links and implementation decisions.
 

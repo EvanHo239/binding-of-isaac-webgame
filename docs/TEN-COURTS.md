@@ -4,7 +4,7 @@
 
 ## Current upgrade availability — December 11
 
-Each court now offers one power-up choice. Courts 1–8 and 10 have a free supply room beside the receiving hall; Court 9 retains its three-coin shop. A full exploration run can collect ten upgrades, the short story route three, and the practice route one. This supersedes the earlier four-upgrade limit. Each room still lets the player take only one of its two offers, and upgrades reset on restart. See [the quick-fix guide](QUICK-FIXES.md) for ownership and checks.
+Each court automatically offers two free power-ups after its introduction and before exploration. Choose one to keep for the run, or explicitly continue without an upgrade. Court 9 follows the same rule. Supply rooms and the paid shop have been removed. A full journey can collect ten upgrades, the short story route three, and the practice route one. This supersedes the earlier four-upgrade limit and separate upgrade rooms. Returning to the lobby does not repeat the choice, and upgrades reset on restart. See [the quick-fix guide](QUICK-FIXES.md) for ownership and checks.
 
 ## Art, collision and reward revision — December 10 (historical snapshot)
 

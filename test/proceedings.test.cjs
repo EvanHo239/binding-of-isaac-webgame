@@ -259,6 +259,8 @@ test("introductions, case explanations and completed revisits keep their source 
   assert.equal(g.scene.kind, "guide");
   assert.match(g.scene.source, /Zhao Tai/);
   g.story.advance(true);
+  assert.equal(g.scene.kind, "supply");
+  g.story.choose(2);
   assert.match(g.scene.source, /Zhao Tai/);
   finishScenes(g);
   while (!g.proceedings.complete()) act(g);

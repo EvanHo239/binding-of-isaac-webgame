@@ -60,7 +60,7 @@ class CourtStory {
       ],
       () => {
         g.introduced.add(g.court.id);
-        if (next) next();
+        g.loot.offerAtArrival(next);
       },
       true,
       null,
@@ -206,12 +206,7 @@ class CourtStory {
       return;
     }
     if (g.state !== STATE.PLAY || g.player.dead) return;
-    if (dist(g.player.x, g.player.y, 450, 245) < 130 && g.loot.interact())
-      return;
-    if (this.canExitHere() && dist(g.player.x, g.player.y, 450, 420) < 80) {
-      this.depart();
-      return;
-    }
+
     if (g.proceedings.interact()) return;
     if (!this.nearSpeaker()) return;
     const r = g.room,
@@ -261,7 +256,7 @@ class CourtStory {
       this.showScene(
         [
           "The onward escort",
-          "The attendant offers an escort to the next court. When you are ready to leave, stand at this room’s marked floor exit and press E. You can use this exit even if you have not defeated the Hammer Warden. You can explore the remaining rooms before leaving.",
+          "The attendant offers an escort to the next court. When you are ready to leave, walk through the ONWARD door in this room’s south wall. You can use this door even if you have not defeated the Hammer Warden. You can explore the remaining rooms before leaving.",
           "Nearby, participants gather around a ritual cylinder in a ceremony for heavenly rebirth: beginning a new life in heaven. You are here to arrange onward travel. The escort takes you to the next court, where your search for the lifespan register continues.",
         ],
         () => {

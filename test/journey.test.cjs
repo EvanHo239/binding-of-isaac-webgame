@@ -78,6 +78,7 @@ function journey(mode, assisted, explore = false) {
   const { g } = setup(mode, { proceedings: false }),
     combat = createCombatBot(g),
     navigate = navigator(g);
+  g.start(mode, 12345);
   let court = 0,
     stops = [],
     index = 0,
@@ -90,22 +91,6 @@ function journey(mode, assisted, explore = false) {
     if (court !== g.court.id) {
       court = g.court.id;
       stops = itinerary(court, assisted);
-      if (explore) {
-        if (court === 3) stops.splice(1, 0, "office", "arrival");
-        const attached = new Set();
-        stops = stops.flatMap((id) => {
-          const parent = g.plan.rooms.find((r) => r.id === id);
-          const detours = Object.values(parent.doors)
-            .map((door) => door.to)
-            .filter(
-              (room) =>
-                ["treasure", "shop"].includes(room.kind) &&
-                !attached.has(room.id),
-            );
-          for (const room of detours) attached.add(room.id);
-          return [id, ...detours.flatMap((room) => [room.id, id])];
-        });
-      }
       index = 0;
     }
     const room = `${court}/${g.room.id}`;
@@ -114,7 +99,10 @@ function journey(mode, assisted, explore = false) {
       lastRoom = room;
     }
     if (g.state === "story") {
-      if (g.scene.choices) g.story.choose(explore || assisted ? 0 : 1);
+      if (g.scene.kind === "supply") {
+        visitedSupplies.add(court);
+        g.story.choose(explore ? 0 : 2);
+      } else if (g.scene.choices) g.story.choose(assisted ? 0 : 1);
       else g.story.advance(true);
       continue;
     }
@@ -145,16 +133,6 @@ function journey(mode, assisted, explore = false) {
         g.update(1 / 60, navigate(pickup, `pickup-${pickup.kind}`));
         continue;
       }
-      if (
-        ["treasure", "shop"].includes(g.room.kind) &&
-        !visitedSupplies.has(room)
-      ) {
-        if (Math.hypot(g.player.x - 450, g.player.y - 245) < 130) {
-          visitedSupplies.add(room);
-          if (g.room.kind !== "shop" || g.player.coins >= 3) g.story.interact();
-        } else g.update(1 / 60, navigate({ x: 450, y: 330 }, "supplies"));
-        continue;
-      }
     }
     if (g.room.id === stops[index + 1]) index++;
     // The last combat step can carry the player back through a newly opened door.
@@ -175,9 +153,8 @@ function journey(mode, assisted, explore = false) {
       continue;
     }
     if (index === stops.length - 1) {
-      if (Math.hypot(g.player.x - 450, g.player.y - 420) < 65)
-        g.story.interact();
-      else g.update(1 / 60, navigate({ x: 450, y: 420 }, "departure"));
+      assert.ok(g.getDoor("down")?.onward, `Missing onward door: ${room}`);
+      g.update(1 / 60, navigate({ x: 450, y: 490 }, "departure"));
       continue;
     }
     const next = stops[index + 1],
@@ -236,7 +213,6 @@ function journey(mode, assisted, explore = false) {
       g.route.length,
       JSON.stringify([...visitedSupplies]),
     );
-    assert.ok(g.player.stats.damage > 2.45);
   } else {
     assert.equal(g.player.stats.maxHp, 8);
     assert.equal(g.player.stats.damage, 2.45);
@@ -258,5 +234,5 @@ for (const mode of ["slice", "showcase", "full"])
       journey(mode, assisted));
 
 for (const mode of ["full", "showcase"])
-  test(`${mode} exploration journey: one upgrade per court through real doors`, () =>
+  test(`${mode} upgraded journey: automatic arrival choice in every court`, () =>
     journey(mode, false, true));

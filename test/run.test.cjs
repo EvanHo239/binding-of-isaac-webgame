@@ -44,14 +44,8 @@ test("seeded plans preserve cardinal connectivity and story anchors across 200 c
           }
         }
       assert.equal(visited.size, plan.rooms.length);
-      assert.equal(
-        plan.rooms.filter((r) => r.kind === "treasure").length,
-        definition.id === 9 ? 0 : 1,
-      );
-      assert.equal(
-        plan.rooms.filter((r) => r.kind === "shop").length,
-        definition.id === 9 ? 1 : 0,
-      );
+      assert.equal(plan.rooms.filter((r) => r.kind === "treasure").length, 0);
+      assert.equal(plan.rooms.filter((r) => r.kind === "shop").length, 0);
       assert.equal(plan.rooms.filter((r) => r.kind === "challenge").length, 0);
       assert.ok(plan.sceneRoom && plan.exitRoom);
       assert.ok(
@@ -68,48 +62,72 @@ test("seeded plans preserve cardinal connectivity and story anchors across 200 c
   assert.ok(variants.size > 15);
 });
 
-test("treasure and shop choices apply once, persist through travel, and reset with a new run", () => {
+function reachUpgradeChoice(g) {
+  let pages = 0;
+  while (g.state === "story" && g.scene.kind !== "supply") {
+    assert.ok(pages++ < 20);
+    g.story.advance(true);
+  }
+  assert.equal(g.scene?.kind, "supply");
+}
+
+test("arrival upgrades appear automatically, cost nothing, apply once and reset on restart", () => {
   const { g } = setup("full");
-  enter(g, "treasure");
+  g.start("full", 12345);
+  reachUpgradeChoice(g);
   const room = g.room,
-    offers = g.loot.offers(room);
-  g.loot.interact();
+    offers = room.offers;
   for (const offer of offers) {
     assert.ok(g.scene.lines[0].includes(offer.context));
     assert.ok(g.scene.lines[0].includes(offer.desc));
   }
   assert.match(g.scene.lines[0], /combat powers are invented/);
+  assert.equal(g.player.items.length, 0);
+  g.story.advance(true);
   assert.equal(
-    g.player.items.length,
-    0,
-    "Reading context must not claim a supply",
+    g.scene.kind,
+    "supply",
+    "reading skip must not discard a choice",
   );
   g.story.choose(0);
   assert.equal(g.player.items.length, 1);
   assert.equal(g.player.items[0].id, offers[0].id);
-  g.loot.claim(room, offers[1], 0);
+  assert.equal(
+    g.scene.title,
+    g.court.scene[0],
+    "arrival case follows the choice",
+  );
+  g.loot.claim(room, offers[1]);
   assert.equal(g.player.items.length, 1);
-  enter(g, "arrival");
-  enter(g, "treasure");
-  assert.equal(g.room.rewardClaimed, true);
-  court(g, 9);
-  enter(g, "shop");
-  const shop = g.room,
-    item = shop.offers[0];
-  g.loot.claim(shop, item, 3);
-  assert.equal(shop.rewardClaimed, false);
-  assert.equal(g.player.items.length, 1);
-  g.player.coins = 4;
-  g.loot.claim(shop, item, 3);
-  assert.equal(g.player.coins, 1);
-  assert.equal(g.player.items.length, 2);
-  g.loot.claim(shop, item, 3);
-  assert.equal(g.player.coins, 1);
-  const seed = g.seed;
-  g.start("slice", seed);
   finishScenes(g);
+  enter(g, "lesson");
+  enter(g, "arrival");
+  assert.equal(
+    g.state,
+    "playing",
+    "returning to the lobby must not repeat the offer",
+  );
+  assert.equal(g.room.rewardClaimed, true);
+  g.routeIndex = g.route.indexOf(9);
+  g.loadCourt();
+  g.presentPendingScene();
+  reachUpgradeChoice(g);
+  g.story.choose(0);
+  assert.equal(g.player.coins, 0, "Court 9's upgrade is also free");
+  assert.equal(g.player.items.length, 2);
+  g.start("slice", g.seed);
+  reachUpgradeChoice(g);
   assert.equal(g.player.items.length, 0);
   assert.equal(g.player.coins, 0);
+  const skippedRoom = g.room;
+  g.story.choose(2);
+  finishScenes(g);
+  g.loot.claim(skippedRoom, skippedRoom.offers[0]);
+  assert.equal(
+    g.player.items.length,
+    0,
+    "declining resolves the floor's choice",
+  );
 });
 
 test("room rewards cannot be farmed and peaceful assistance grants no combat loot", () => {
@@ -235,6 +253,8 @@ test("journal-only introductions preserve their text and still require the court
   g.start("full", 41);
   g.story.advance(true);
   assert.equal(g.state, "story");
+  assert.equal(g.scene.kind, "supply");
+  g.story.choose(2);
   assert.equal(g.scene.title, g.court.scene[0]);
   assert.equal(g.introduced.has(1), true);
   assert.equal(g.presented.has(1), false);
@@ -355,39 +375,36 @@ test("room backgrounds stay cached during play and rebuild when late tiles arriv
   backdrop.draw(g.ctx, g);
   backdrop.draw(g.ctx, g);
   assert.equal(paints, 2);
-  enter(g, "treasure");
+  enter(g, "lesson");
   backdrop.draw(g.ctx, g);
   enter(g, "arrival");
   backdrop.draw(g.ctx, g);
   assert.equal(paints, 3);
 });
 
-test("the last unowned ability remains available and cached duplicates cannot consume coins", () => {
+test("arrival offers include the last unowned ability and exclude owned unique powers", () => {
   const { g, context } = setup();
   const items = vm.runInContext("COURT_ITEMS", context);
   const lantern = items.find((item) => item.id === "lantern");
   for (const item of items.filter((item) => item !== lantern))
     g.player.addItem(item);
-  court(g, 9);
-  enter(g, "shop");
-  const shop = g.room;
-  assert.ok(shop.offers.some((item) => item.id === "lantern"));
-  g.player.addItem(lantern); // Acquired elsewhere after first inspecting the shop.
-  g.player.coins = 3;
-  g.loot.claim(shop, lantern, 3);
-  assert.equal(g.player.coins, 3);
-  assert.equal(shop.rewardClaimed, false);
-  enter(g, "arrival");
-  enter(g, "shop");
+  g.routeIndex = g.route.indexOf(9);
+  g.loadCourt();
+  g.presentPendingScene();
+  reachUpgradeChoice(g);
+  const room = g.room;
+  assert.ok(room.offers.some((item) => item.id === "lantern"));
+  g.player.addItem(lantern);
+  g.loot.claim(room, lantern);
+  assert.equal(room.rewardClaimed, false);
+  const offers = g.loot.offers(room);
   assert.ok(
-    shop.offers.every(
+    offers.every(
       (item) => !["lantern", "bamboo", "echo", "ink"].includes(item.id),
     ),
   );
   const before = g.player.items.length;
-  g.loot.interact();
-  g.story.choose(0);
-  assert.equal(g.player.coins, 0);
+  g.loot.claim(room, offers[0]);
   assert.equal(g.player.items.length, before + 1);
 });
 

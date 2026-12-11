@@ -46,9 +46,9 @@ test("all seeded rooms preserve a clear cross-route and reachable interactions",
     }
 });
 
-test("coins, health and supply displays never impede movement or open a menu automatically", () => {
+test("pickups never impede movement or reopen the arrival upgrade choice", () => {
   const { g } = setup();
-  enter(g, "treasure");
+  enter(g, "arrival");
   g.player.x = 390;
   g.player.y = 320;
   g.room.pickups = [{ kind: "coin", x: 390, y: 295 }];
@@ -116,14 +116,10 @@ test("projectiles use the same visible obstacle footprint as body collision", ()
   assert.equal(g.tears.length, 0);
 });
 
-test("E at a supply room doorway is harmless and never assumes a dialogue speaker", () => {
+test("E in the lobby cannot reopen a resolved upgrade choice", () => {
   const { g } = setup();
-  for (const [courtId, kind] of [
-    [1, "treasure"],
-    [9, "shop"],
-  ]) {
+  for (const courtId of [1, 9]) {
     court(g, courtId);
-    enter(g, kind);
     for (const [x, y] of [
       [116, 270],
       [784, 270],
@@ -132,12 +128,8 @@ test("E at a supply room doorway is harmless and never assumes a dialogue speake
     ]) {
       Object.assign(g.player, { x, y });
       assert.doesNotThrow(() => g.story.interact());
-      assert.equal(g.state, "playing");
+      assert.equal(g.scene?.kind === "supply", false);
       assert.equal(g.player.items.length, 0);
     }
-    Object.assign(g.player, { x: 450, y: 300 });
-    g.story.interact();
-    assert.equal(g.state, "story");
-    g.story.choose(2);
   }
 });

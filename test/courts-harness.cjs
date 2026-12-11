@@ -43,9 +43,13 @@ function setup(mode = "full", { proceedings = true } = {}) {
 }
 function finishScenes(g) {
   let count = 0;
-  while (g.state === "story" && !g.scene.choices) {
+  while (
+    g.state === "story" &&
+    (!g.scene.choices || g.scene.kind === "supply")
+  ) {
     assert.ok(count++ < 10);
-    g.story.advance(true);
+    if (g.scene.kind === "supply") g.story.choose(2);
+    else g.story.advance(true);
   }
 }
 function finishProceeding(g) {
