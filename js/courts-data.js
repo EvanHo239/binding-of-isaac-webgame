@@ -1,0 +1,302 @@
+"use strict";
+
+// Teiser, printed p. 1: memorial time connects the ten judgments.
+const COURT_MEMORIAL_CALENDAR =
+  "The ten courts follow a memorial calendar: a schedule of ceremonies through which families help the dead. The scholar Teiser describes seven judgments at seven-day intervals, ending on day 49. Three later judgments fall on day 100, in the first month after the first full year, and in the third year. Families hold ceremonies at these stages.\n\nThese dates mark observances after a death, not time passing in your run. Your possible return to your existing body follows Zhao Tai’s exceptional visit; it is different from the dead receiving another birth.";
+
+// Source roles and authored action choreography are deliberately separate.
+const COURTS = [
+  {
+    id: 1,
+    king: "Qin Guang",
+    chinese: "秦廣王",
+    title: "Receiving and judgment",
+    rite: "Day 7",
+    motif: "mirror",
+    color: "#a7c4b1",
+    boss: "Arrest Captain",
+    hp: 150,
+    theme: "Capture · testimony · judgment",
+    source: "01/A01b.html",
+    fact: "Court guards escort souls through the first court. The judge’s mirror reveals deeds from a person’s life.",
+    scene: [
+      "The examination of your conduct",
+      "Qin Guang’s clerk asks you to account for your life. Officials called record-keeping emissaries observe people in the living world; their reports allow the court to check whether an answer is truthful.",
+      "Examine the mirror beside the desk, then approach the clerk to give your account. This hearing concerns how you lived. The cause of your death will be examined later.",
+    ],
+    optional: [
+      "A person waiting to be heard",
+      "The soul waiting beside the desk is an ordinary person. Their life still has a place in the court’s records. The clerk must hear their account just as the court hears the lives of rulers and famous people. What they did matters, even if no one beyond their household remembers them.",
+    ],
+  },
+  {
+    id: 2,
+    king: "Chu Jiang",
+    chinese: "楚江王",
+    title: "Records of conduct",
+    rite: "Day 14",
+    motif: "records",
+    color: "#a3b4ca",
+    boss: "Wuchang",
+    hp: 180,
+    theme: "Acts · speech · intention",
+    source: "02/A02e.html",
+    fact: "The painting shows Wuchang and Horse Face in the living world. The suggestion that this scene concerns an examination is uncertain; the game gives them a combat role in the court.",
+    scene: [
+      "Conduct and Buddhist practice",
+      "Two documents lie before the clerk. The first records actions, speech and intentions. The second explains Buddhist precepts: rules for avoiding harm.",
+      "Start with the record on the left, then move to the teaching on the right. The clerk will explain why compassionate action matters as well as avoiding wrongdoing.",
+    ],
+    optional: [
+      "What the records concern",
+      "The clerk explains that records concern what people do, say and intend. Neighbors may see a generous act without knowing its selfish purpose, or never discover a harmful deed. Officials compare the person’s account with reports from the living world.",
+    ],
+  },
+  {
+    id: 3,
+    king: "Song Di",
+    chinese: "宋帝王",
+    title: "Ghost Gate Pass",
+    rite: "Day 21",
+    motif: "gates",
+    color: "#c3b78c",
+    boss: "Gate Executioner",
+    hp: 180,
+    theme: "Office · enforcement · access",
+    source: "03/A03b.html",
+    fact: "Ox Head and Horse Face are underworld guards in the painting. In the separate story of Zhao Tai, the traveler receives an inspection assignment and a horse.",
+    scene: [
+      "The waterworks assignment",
+      "You are appointed Inspector of Waterworks. Workers carry earth to strengthen the riverbank, and you must direct the repairs before receiving your next assignment.",
+      "Help at the bank, then return to the clerk on the left. Once you have permission to inspect the prisons, the transport office can provide a horse and papers for a shorter route.",
+    ],
+    optional: [
+      "Who does which job",
+      "The magistrate decides cases. Clerks keep records and write orders. Guards escort prisoners and control passage. Your appointment gives you another job: inspect the prisons and learn from the people held there. Each role carries different authority.",
+    ],
+  },
+  {
+    id: 4,
+    king: "Wu Guan",
+    chinese: "五官王",
+    title: "Dishonest weights and measures",
+    rite: "Day 28",
+    motif: "scales",
+    color: "#d7ad6a",
+    boss: "Scales Warden",
+    hp: 210,
+    theme: "False measures · lived consequences",
+    source: "04/A04d.html",
+    fact: "The painting shows dishonest merchants suspended from weighing beams. It also includes the Bridge of No Alternative, which is not reserved for people who cheated in trade.",
+    scene: [
+      "The grain merchant",
+      "A grain seller hangs beside the weighing apparatus. He admits cheating his customers: his bowl looked full but held less grain than they paid for. His extra profit left their households short of food.",
+      "Compare the bowls, then take the customer’s account to the clerk on the left. The merchant remains under judgment. The Scales Warden operates the machinery and blocks your onward route.",
+    ],
+    optional: [
+      "A customer’s loss",
+      "The bowl looked full in the shop. At home, the customer discovered the shortfall: there was less grain to feed the household than they had paid for. The seller’s extra profit came from those missing meals. The court’s record must include that loss as well as the seller’s deception.",
+    ],
+  },
+  {
+    id: 5,
+    king: "Yama",
+    chinese: "閻羅王",
+    title: "Punishment and favorable departure",
+    rite: "Day 35",
+    motif: "blades",
+    color: "#a9b8c5",
+    boss: "Sword-Hill Warden",
+    hp: 230,
+    theme: "Punishment · favorable departure",
+    source: "05/A05d.html",
+    fact: "The painting shows people suffering among blades and a separate group being escorted toward the Western Heaven, a blessed destination.",
+    scene: [
+      "Punishment becomes personal",
+      "Your dead parents and younger brother are weeping among the prisoners beside a burning sword tree. The prison official explains that this punishment falls on people who cursed and robbed others, harming good and kind people. The account does not identify each relative’s offense.",
+      "Approach your relatives first. Then watch the separate group departing on the left. Their escort leads them toward the Western Heaven, the blessed destination named in the painting. Your relatives remain among the prisoners.",
+    ],
+    optional: [
+      "Compassion within and beyond the court",
+      "Teiser explains a tension in the Scripture of the Ten Kings: Yama and the other judges take part in punishment, yet serve compassionate purposes. They vow before the Buddha to treat sinners leniently. Painful penalties remain part of the scripture; mercy does not promise acquittal in every case.\n\nDizang has a different role. As a bodhisattva—a Buddhist figure devoted to helping suffering beings—he visits prisoners, comforts them and advocates for their release. He stands outside the ten judges’ offices. He is also distinct from the Buddha who declares the wider release in Zhao Tai’s account.",
+    ],
+    optionalBasis: {
+      source:
+        "Teiser, printed pp. 6–7: Dizang’s advocacy and the Ten Kings’ vow of leniency.",
+      adaptation:
+        "An invented conversation explains Teiser’s account of the scripture. It does not grant the player an acquittal or identify Dizang with Zhao Tai’s Buddha.",
+    },
+  },
+  {
+    id: 6,
+    king: "Bian Cheng",
+    chinese: "卞城王",
+    title: "Family rites and relief",
+    rite: "Day 42",
+    motif: "hammer",
+    color: "#bba5c4",
+    boss: "Treadle-Hammer Warden",
+    hp: 220,
+    theme: "Family rites · mediation · relief",
+    source: "06/index.html",
+    fact: "Zhao Tai describes three prisoners released to the House of Good Fortune, where they can live peacefully, followed by the Buddha’s wider release. A separate court painting shows a ceremony around a ritual cylinder for people beginning a new life in heaven.",
+    scene: [
+      "Religious aid reaches the dead",
+      "Two envoys arrive with release orders. They bring news of three prisoners’ families, who have performed Buddhist ceremonies for them in the living world.",
+      "Read the temple display on the left, then approach the envoys on the right. Finally, approach the Buddha below to witness a wider release. The temple display illustrates the families’ ceremonies; the families themselves remain in the living world.",
+    ],
+    optional: [
+      "Yue Fei, an honored figure",
+      "Yue Fei was a general remembered for loyalty. Imprisoned and executed during his lifetime, he appears here as an honored figure after death. The painting reverses his earthly treatment, showing that worldly success or disgrace need not be the final judgment of a life. He is neither a judge nor an enemy here. The figure beside him has not been securely identified.",
+    ],
+    optionalBasis: {
+      source:
+        "Brashier A-series, Court 6, A06b: posthumous honors for loyalists.",
+      adaptation:
+        "The conversation interprets the painting’s historical example. Yue Fei is not a character in Zhao Tai’s journey, and the game does not assign a name to his uncertain companion.",
+    },
+  },
+  {
+    id: 7,
+    king: "King of Mount Tai",
+    chinese: "泰山王",
+    title: "The terrace overlooking home",
+    rite: "Day 49",
+    motif: "cauldron",
+    color: "#c0997a",
+    boss: "Cauldron Warden",
+    hp: 245,
+    theme: "Remembrance · connection · absence",
+    source: "07/index.html",
+    fact: "The home-viewing terrace draws attention to the living. Cauldrons and crushing punishments supply separate visual motifs.",
+    scene: [
+      "Looking toward home",
+      "From the terrace, you see your surviving family watching over your body. The soul beside you has no relatives left to arrange ceremonies on their behalf.",
+      "Approach the terrace to hear their story. You cannot bring their family back, but you can promise to include people without relatives in the religious observances you support after returning home.",
+    ],
+    optional: [
+      "People without relatives",
+      "The waiting soul has no surviving family to arrange ceremonies. Your own household can remember you and seek help for you; this person has no one left to do the same. When you return, you can include people outside your family in the religious observances you support.",
+    ],
+  },
+  {
+    id: 8,
+    king: "Ping Deng",
+    chinese: "平等王",
+    title: "Animal retribution and borrowed passage",
+    rite: "Day 100",
+    motif: "pestle",
+    color: "#b9bb87",
+    boss: "Mortar-and-Pestle Warden",
+    hp: 270,
+    theme: "Retribution · assistance · responsibility",
+    source: "08/A08f.html",
+    fact: "The painting’s enclosure, attacking animals and pounding equipment have different captions explaining their punishments. The optional loan comes from the novel Journey to the West.",
+    scene: [
+      "The cases in Ping Deng’s court",
+      "The animal images show punishment for harming living creatures. Start with the caption beside the oxen image: it identifies the offense as killing oxen.",
+      "Then read the illustrated register below and to the right. It describes a separate episode from Zhao Tai’s journey, in which people take animal forms after officials record their deeds.",
+      "At the desk, an official offers borrowed help for hungry spirits blocking a road. Accepting makes that road peaceful and opens a shortcut. You promise repayment and support for ceremonies after returning to life; you can also continue without borrowing.",
+    ],
+    optional: [
+      "Why animals appear here",
+      "The painted animals retaliate against people who harmed them. The nearby transformation register tells a separate story about people receiving animal forms after judgment. Keep those roles distinct: an animal can be a victim seeking retribution or the form of another life. In the game’s combat passages, repelling animals gives no money or items.",
+    ],
+  },
+  {
+    id: 9,
+    king: "Du Shi",
+    chinese: "都市王",
+    title: "Memorials and continuing care",
+    rite: "First-year observance",
+    motif: "pillars",
+    color: "#cc9474",
+    boss: "Brass-Pillar Warden",
+    hp: 295,
+    theme: "Memorial observance · sustained care",
+    source: "09/A09f.html",
+    fact: "The painting shows a heated pillar and hot metal pellets. Its pillar caption identifies fraud involving medicine. A later explanation on the reference page gives a different interpretation; this game follows the painted caption.",
+    scene: [
+      "A daughter’s memorial",
+      "A daughter in the living world has paid for an image of the Buddha. She dedicates the act’s merit—its religious benefit—to her dead father. The framed illustration shows her offering; the clerk holds a report of it here in the court.",
+      "Approach the marked document below the illustration to record her dedication. It is one example of religious support continuing beyond a funeral, into later memorial observances.",
+    ],
+    optional: [
+      "Care after the funeral",
+      "The clerk explains that the daughter intends to continue religious observances for her father after the funeral. Her image commission is one part of that support. The report records what she has done and whom she hopes to help; it does not announce her father’s release.",
+    ],
+  },
+  {
+    id: 10,
+    king: "Wheel-turning King",
+    chinese: "轉輪王",
+    title: "Rebirth and return to life",
+    rite: "Third-year observance",
+    motif: "banners",
+    color: "#d5c69d",
+    boss: "Chief Dispatch Warden",
+    hp: 320,
+    theme: "Dispatch · original record · return",
+    source: "10/A10f.html",
+    fact: "Officials carry banners to direct departing souls. The gates in this painting do not map neatly onto the six possible kinds of existence described in Buddhist teaching.",
+    scene: [
+      "The officials who assign destinations",
+      "Clerks direct souls toward the gates. One order sends a waiting soul to a new birth. Your file asks for a return to the life you already had.",
+      "Read the orders on the right, then ask the clerk on the left about Buddhist practice and past wrongs. Beyond the final guard is the original lifespan register, which will decide whether you can go home.",
+    ],
+    optional: [],
+  },
+];
+const COURT_ROUTES = {
+  slice: [4],
+  showcase: [4, 6, 10],
+  full: COURTS.map((c) => c.id),
+};
+const COURT_SOURCE_ROOT = "https://people.reed.edu/~brashiek/scrolls/seriesA/";
+const COURT_REFERENCES = {
+  1: [
+    ["Court, mirror and judgment", "01/index.html"],
+    ["Court guards (beadles)", "01/A01b.html"],
+  ],
+  2: [
+    ["Registers and court context", "02/index.html"],
+    ["Wuchang and Horse Face", "02/A02e.html"],
+  ],
+  3: [
+    ["Escorts", "03/A03b.html"],
+    ["Gate", "03/A03f.html"],
+    ["Sword-bearing executioners", "03/A03e.html"],
+  ],
+  4: [
+    ["False measures and scales", "04/A04d.html"],
+    ["Bridge", "04/A04g.html"],
+  ],
+  5: [
+    ["Knife landscape", "05/A05d.html"],
+    ["Favorable procession", "05/A05b.html"],
+  ],
+  6: [
+    ["Ritual and cylinder", "06/index.html"],
+    ["Treadle hammer", "06/A06c.html"],
+    ["Honored loyalists", "06/A06b.html"],
+  ],
+  7: [
+    ["Home-viewing terrace", "07/index.html"],
+    ["Cauldrons", "07/A07e.html"],
+    ["Crushing", "07/A07f.html"],
+  ],
+  8: [
+    ["Enclosure", "08/A08f.html"],
+    ["Attacking dogs", "08/A08d.html"],
+    ["Mortar and pestle · killing-oxen caption", "08/A08e.html"],
+  ],
+  9: [
+    ["Memorial context", "09/index.html"],
+    ["Heated pillar", "09/A09f.html"],
+    ["Heated pellets", "09/A09j.html"],
+  ],
+  10: [
+    ["Platform directors", "10/A10f.html"],
+    ["Rebirth vapors", "10/A10e.html"],
+  ],
+};

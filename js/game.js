@@ -486,7 +486,7 @@ class Game {
       // A slim collision radius matters here: two diagonally adjacent pits
       // must leave a gap wide enough to slip through, or the player can get
       // pinned inside a pit field.
-      const rr = o.r * 0.76 + p.r;
+      const rr = (o.collisionRadius ?? o.r * 0.76) + p.r;
       const d = dist(p.x, p.y, o.x, o.y);
       if (d < rr && d > 0.001) {
         const n = norm(p.x - o.x, p.y - o.y);
@@ -580,7 +580,7 @@ class Game {
       if (!dead && !t.spectral) {
         for (const o of this.room.props) {
           if (!o.blocksTears) continue;
-          if (dist2(t.x, t.y, o.x, o.y) < (o.r * 0.8 + t.r) ** 2) {
+          if (dist2(t.x, t.y, o.x, o.y) < ((o.collisionRadius ?? o.r * 0.8) + t.r) ** 2) {
             if (o.kind === 'poop') {
               o.hp--;
               this.parts.burst(t.x, t.y, 6, '#6b4a2a', { spd: 130, size: 3.6 });
@@ -701,7 +701,7 @@ class Game {
       let dead = t.life <= 0;
       if (t.x < IN_X0 + 2 || t.x > IN_X1 - 2 || t.y < IN_Y0 + 2 || t.y > IN_Y1 - 2) dead = true;
       if (!dead) for (const o of this.room.props) {
-        if (o.blocksTears && dist2(t.x, t.y, o.x, o.y) < (o.r * 0.8 + t.r) ** 2) { dead = true; break; }
+        if (o.blocksTears && dist2(t.x, t.y, o.x, o.y) < ((o.collisionRadius ?? o.r * 0.8) + t.r) ** 2) { dead = true; break; }
       }
       if (!dead && dist2(t.x, t.y, p.x, p.y) < (p.r * 0.88 + t.r) ** 2) {
         if (p.takeDamage(t.dmg, this, t.x, t.y, 'tear')) this.stats.damageTaken += t.dmg;
