@@ -257,7 +257,7 @@ class CourtStory {
         [
           "The onward escort",
           "The attendant offers an escort to the next court. When you are ready to leave, walk through the ONWARD door in this room’s south wall. You can use this door even if you have not defeated the Hammer Warden. You can explore the remaining rooms before leaving.",
-          "The nearby display illustrates a ceremony performed in the living world. Descendants and religious specialists work around a ritual cylinder; paper figures represent ancestors rising toward rebirth in heaven. The ceremony’s name, qianzang, refers to this ritual of drawing ancestors out of hell. Your escort to the next court is a separate travel arrangement.",
+          "The nearby display shows how living families seek help for ancestors who have died. With help from priests, they draw paper figures through a ritual cylinder. The figures stand for their ancestors leaving hell to begin a new life in heaven. Your escort takes you to the next court, where your search for the lifespan register continues. It is separate from the ceremony shown here.",
         ],
         () => {
           g.assistance.ritual = true;
@@ -275,7 +275,7 @@ class CourtStory {
       this.showScene(
         [
           "An altered record in Journey to the West",
-          "In Journey to the West, Emperor Taizong visits the underworld. Judge Cui Jue finds that his death is recorded for the thirteenth year of his reign. Cui adds two strokes to the numeral, changing that date to the thirty-third year. The judges then allow Taizong twenty more years of life.",
+          "In Journey to the West, Emperor Taizong visits the underworld. Judge Cui Jue finds that Taizong is due to die in his thirteenth year as emperor. Cui adds two brushstrokes to the written number, changing the date to his thirty-third year as emperor. The judges then allow Taizong twenty more years of life.",
           "Your own case follows Zhao Tai’s story instead. The officials read the thirty years already remaining in his record; they do not add years. This comparison does not change your lifespan or your ending.",
         ],
         () => {},
@@ -309,7 +309,7 @@ class CourtStory {
             source:
               "Journey to the West, chapter 11: Judge Cui guarantees a loan from Xiang Liang’s underworld deposit so Taizong can pass the hungry ghosts. Chapters 11–12 describe his promised religious support; see the journal’s source notes.",
             adaptation:
-              "The game replaces the novel’s named lender and guarantor with a court official and a simplified travel obligation. This is not part of Zhao Tai’s journey. Repayment is narrated in the ending, not charged to the player’s inventory.",
+              "In the novel, Xiang Liang lends the money and Judge Cui guarantees repayment. The game simplifies their roles into one court official who offers help in exchange for your promise to repay. This is not part of Zhao Tai’s journey. Repayment is narrated in the ending, not charged to the player’s inventory.",
           },
         );
       else

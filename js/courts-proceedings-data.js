@@ -280,7 +280,7 @@ const COURT_PROCEEDINGS = {
       {
         action: "Read the punishment caption",
         title: "Different punishments, different offenses",
-        text: "The mortar-and-pestle caption identifies killing oxen as the offense. Dogs attack their former killers in a separate scene. The cattle pit has its own captions: covertly harming others and plotting harm while shifting blame. These images do not all punish the same deed.\n\nNow move to the register below and to the right to examine another consequence: people taking animal forms after death.",
+        text: "The writing beside the mortar and pestle says the people punished here killed oxen. In a separate scene, dogs attack people who killed dogs. The cattle pit punishes different wrongs: secretly harming others, or planning harm and shifting the blame to someone else. Each caption explains why the people in that scene are being punished.\n\nNow move to the register below and to the right to examine another consequence: people taking animal forms after death.",
       },
       {
         place: {
@@ -296,7 +296,7 @@ const COURT_PROCEEDINGS = {
     result:
       "The punishment caption and transformation record are read. You can continue.",
     aftermath:
-      "You have compared the painting’s different punishment captions and read about people taking new forms after judgment. Punishment within a court and rebirth are separate consequences in these sources. Continue through the court, or ask the official at the desk about borrowing help for the hungry-spirit road.",
+      "You have read why people are punished in this painting and how people take new forms after judgment. Being punished in a court and beginning another life are separate events. Continue through the court, or ask the official at the desk about borrowing help for the hungry-spirit road.",
     combat:
       "Dogs and cattle become obstacles in the game’s combat passages. Animal patrols grant no loot.",
     source:

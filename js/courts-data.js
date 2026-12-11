@@ -194,13 +194,13 @@ const COURTS = [
     fact: "The painting’s enclosure, attacking animals and pounding equipment have different captions explaining their punishments. The optional loan comes from the novel Journey to the West.",
     scene: [
       "The cases in Ping Deng’s court",
-      "The painting assigns different offenses to its punishments. Start with the mortar-and-pestle illustration: its caption identifies the offense as killing oxen. A separate scene shows dogs attacking people who killed dogs.",
+      "The writing beside each punishment explains what the people did. Start with the mortar-and-pestle illustration: the caption says they killed oxen. A separate scene shows dogs attacking people who killed dogs.",
       "Then read the illustrated register below and to the right. It describes a separate episode from Zhao Tai’s journey, in which people take animal forms after officials record their deeds.",
       "At the desk, an official offers borrowed help for hungry spirits blocking a road. Accepting makes that road peaceful and opens a shortcut. You promise repayment and support for ceremonies after returning to life; you can also continue without borrowing.",
     ],
     optional: [
       "Why animals appear here",
-      "The dog scene shows animals retaliating against people who killed them. The cattle pit has different captions: covertly harming others and plotting harm while shifting blame. Killing oxen is named beside the mortar-and-pestle punishment. The nearby transformation register tells a separate story about people receiving animal forms after judgment. The game’s animal patrols leave no money or items.",
+      "The dogs attack people who killed dogs. The writing beside the cattle pit names different wrongs: secretly harming others, or planning harm and shifting the blame to someone else. Killing oxen is named beside the mortar-and-pestle punishment. The nearby transformation register tells a separate story about people receiving animal forms after judgment. The game’s animal patrols leave no money or items.",
     ],
   },
   {
@@ -289,7 +289,7 @@ const COURT_REFERENCES = {
     ["Enclosure", "08/A08f.html"],
     ["Attacking dogs", "08/A08d.html"],
     ["Mortar and pestle · killing-oxen caption", "08/A08e.html"],
-    ["Cattle pit · covert harm and shifting blame", "08/A08g.html"],
+    ["Cattle pit · hidden harm and shifting blame", "08/A08g.html"],
   ],
   9: [
     ["Memorial context", "09/index.html"],
